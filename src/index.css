@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #03060d;
+  --color-navy-900: #060d1f;
+  --color-navy-800: #0b1630;
+  --color-navy-700: #112246;
+  --color-electric: #3b82f6;
+  --color-cyan-glow: #22d3ee;
+}
+
+/* Semantic CSS Custom Properties for Dark & Light Themes */
+:root {
+  --bg-base: #f2f6fb;
+  --bg-elevated: #ffffff;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-surface-strong: rgba(255, 255, 255, 0.94);
+  --bg-nav: rgba(242, 246, 251, 0.82);
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-accent: rgba(2, 132, 199, 0.35);
+
+  --text-primary: #0a1428;
+  --text-secondary: #334155;
+  --text-muted: #52627a;
+
+  --accent-blue: #2563eb;
+  --accent-cyan: #0891b2;
+  --accent-cyan-soft: rgba(8, 145, 178, 0.1);
+  --accent-blue-soft: rgba(37, 99, 235, 0.1);
+
+  --grid-line: rgba(14, 116, 144, 0.075);
+  --ladder-stroke: rgba(2, 132, 199, 0.22);
+  --ladder-pulse: #0284c7;
+  --shadow-glass: 0 12px 36px -12px rgba(10, 20, 40, 0.1);
+  --shadow-glow: 0 0 0 1px rgba(8, 145, 178, 0.25), 0 16px 40px -16px rgba(37, 99, 235, 0.2);
+}
+
+.dark {
+  --bg-base: #040812;
+  --bg-elevated: #081022;
+  --bg-surface: rgba(10, 19, 38, 0.62);
+  --bg-surface-strong: rgba(8, 16, 34, 0.92);
+  --bg-nav: rgba(4, 8, 18, 0.78);
+
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-accent: rgba(34, 211, 238, 0.32);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8ea3bf;
+
+  --accent-blue: #3b82f6;
+  --accent-cyan: #22d3ee;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.11);
+  --accent-blue-soft: rgba(59, 130, 246, 0.12);
+
+  --grid-line: rgba(34, 211, 238, 0.055);
+  --ladder-stroke: rgba(56, 189, 248, 0.16);
+  --ladder-pulse: #22d3ee;
+  --shadow-glass: 0 18px 48px -20px rgba(0, 0, 0, 0.75);
+  --shadow-glow: 0 0 0 1px rgba(34, 211, 238, 0.28), 0 20px 50px -20px rgba(6, 182, 212, 0.3);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.28);
+    color: var(--text-primary);
+  }
+}
+
+/* Blueprint Industrial Grid */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-glass);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Subtle Electric Gradient Text */
+.text-gradient {
+  background: linear-gradient(120deg, var(--accent-cyan) 0%, var(--accent-blue) 58%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animated PLC signal pulse along SVG paths */
+@keyframes signalFlow {
+  0% {
+    stroke-dashoffset: 260;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -260;
+    opacity: 0;
+  }
+}
+
+.plc-signal {
+  stroke-dasharray: 48 212;
+  animation: signalFlow 6s linear infinite;
+}
+
+.plc-signal-slow {
+  stroke-dasharray: 36 224;
+  animation: signalFlow 9s linear infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.15;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.6s ease-in-out infinite;
+}
+
+@keyframes scanLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+.animate-scan {
+  animation: scanLine 4.5s linear infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes laserPulse {
+  0%, 100% {
+    opacity: 0.9;
+    stroke-width: 2.2;
+  }
+  50% {
+    opacity: 0.45;
+    stroke-width: 4;
+  }
+}
+
+.animate-laser {
+  animation: laserPulse 1.4s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.5);
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .plc-signal,
+  .plc-signal-slow,
+  .animate-pulse-ring,
+  .animate-scan,
+  .animate-float-slow,
+  .animate-laser {
+    animation: none !important;
+  }
+}
